@@ -38,6 +38,7 @@ It answers one question: *how many classes can I skip, or how many do I need to 
 | Understand the fixes | [Problems overcome](problems%20and%20updates/problems.md) |
 | Security reporting and guidance | [Security Policy](SECURITY.md) |
 | Data handling and privacy rights | [Privacy Policy](www/privacy.html) |
+| Read the full documentation | [Wiki home](wiki/Home.md) |
 | Run locally | [Run Locally](#run-locally) |
 
 > **Latest stable GitHub release:** v1.0.7 is published on GitHub and includes the latest Android APK. It remains a debug-signed APK and is not a Play Store release.
@@ -341,7 +342,7 @@ Restart `npm run dev`. The local server proxies Gemini requests server-side — 
 
 ### Run behavioral tests
 
-The test suite uses Node.js's built-in test runner; no separate test framework install is required. It covers attendance totals and target guidance, cloud workspace merging, local attendance imports, authentication error mapping, reminder ID filtering, and the existing server/data regressions.
+The test suite uses Node.js's built-in test runner; no separate test framework install is required. It covers attendance totals and target guidance, cloud workspace merging, local attendance imports, authentication error mapping, reminder ID filtering, repeated day records, App Check tokens and enforcement, Gemini proxy retry handling, swipe gestures, and PDF/spreadsheet vendor handling.
 
 ```bash
 npm test
@@ -400,7 +401,7 @@ Read the [Classmark Privacy Policy](www/privacy.html) and [Security Policy](SECU
 - Reminder delivery depends on Android battery management. On aggressive OEMs (e.g. OPPO/Realme), set battery usage to **Unrestricted** and allow auto-launch.
 - Reminders are scheduled for a rolling 14-day window when the app runs. Reopen periodically to replenish it; a force-stop or reboot can affect pending deliveries.
 - The launcher controls widget refresh cadence; the widget also refreshes when the app writes data.
-- The UI lives in one large `www/index.html` — it works, but that's the main thing to refactor if you want to contribute substantially.
+- Most of the UI lives in one large `www/index.html`, with pure logic split into `www/workspace-core.js` and `www/day-records.js`. Splitting the UI into smaller modules is the main refactor to start with; see [MODULARIZATION.md](MODULARIZATION.md).
 
 ---
 
@@ -408,17 +409,49 @@ Read the [Classmark Privacy Policy](www/privacy.html) and [Security Policy](SECU
 
 ```
 www/                        Single-page web app (HTML/CSS/JS) + icons
+  index.html                Main UI and attendance logic
+  workspace-core.js         Shared pure logic (totals, guidance, workspace merge, import parsing)
+  day-records.js            Helpers for dated attendance marks
   firebase-sync.js          Firebase Auth and Firestore sync client
-  vendor/                   Generated at install time (jsPDF, SheetJS, Firebase SDK)
+  privacy.html              Privacy policy page
+  vendor/                   Generated at install time (jsPDF, SheetJS, Firebase SDK, sync bundle)
 firebase.json               Firestore database configuration
 firestore.rules             Per-user Firestore security rules
 overlay/                    Native Android sources copied into the Capacitor project
 scripts/patch_android.py    Injects widget, permissions, and icons after `cap add android`
 scripts/vendor_libs.js      Bundles browser libraries into `www/vendor`
-.github/workflows/          CI that builds the debug APK on every push
+scripts/checkup.mjs         Syntax, required-file, reference, and CSP checks
+scripts/check-csp.mjs       Content Security Policy validation
 api/                        Vercel serverless functions (Gemini proxy)
+lib/                        Server-side Gemini proxy and token verification helpers
+test/                       Node.js behavioral tests and Firestore rules tests
+docs/                       App Check, Content Security Policy, and screenshot assets
 wiki/                       Versioned documentation for the complete repository
+.github/workflows/          CI that runs checks and tests and builds the APK
+package/                    Distributable npm package metadata
 ```
+
+---
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Wiki home](wiki/Home.md) | Starting point for all versioned project documentation |
+| [Project overview](wiki/Project-Overview.md) | Runtime layers and how the web, Firebase, and proxy fit together |
+| [Local development](wiki/Local-Development.md) | Setup commands and local server behavior |
+| [Attendance data model](wiki/Attendance-Data-Model.md) | Stored record shape, repeated marks, and base totals |
+| [ERP import boundary](wiki/ERP-Import-Boundary.md) | What import supports and what it does not do |
+| [Firebase and App Check](wiki/Firebase-App-Check.md) | Provider setup and staged enforcement |
+| [Gemini proxy](wiki/Gemini-Proxy.md) | Request flow, limits, and key handling |
+| [Android APK builds](wiki/Android-APK-Builds.md) | Workflow steps, signing secrets, and failure tips |
+| [Testing and troubleshooting](wiki/Testing-and-Troubleshooting.md) | Test commands, dependency audit, and common fixes |
+| [Release checklist](wiki/Release-Checklist.md) | Pre-release verification steps |
+| [App Check guide](docs/app-check.md) | Detailed provider registration, monitoring, and rollback |
+| [Content Security Policy](docs/content-security-policy.md) | Resource inventory and CSP rollout steps |
+| [Go-live checklist](go-live-checklist.md) | Production readiness items by severity |
+| [Modularization contract](MODULARIZATION.md) | Safe refactoring boundary for the UI |
+| [Security policy](SECURITY.md) | Vulnerability reporting and security design |
 
 ---
 

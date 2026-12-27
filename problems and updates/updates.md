@@ -1,5 +1,13 @@
 # Classmark Updates
 
+## December 27, 2026 — Documentation accuracy pass
+
+- The README project layout now lists the current files, including `workspace-core.js`, `day-records.js`, `lib/`, `test/`, and `docs/`.
+- Added a documentation index to the README with links to the wiki, guides, checklists, and policies.
+- Updated the README test summary and known limitations to match the current code.
+- Updated the wiki entry points and fixed the go-live checklist summary so H6 counts as done.
+- Removed a stale "no test suite" note from the project logs.
+
 ## December 25, 2026 — Reset says when the cloud was not cleared
 
 - "Reset all data" now checks the result of the cloud write.
@@ -120,8 +128,6 @@
 - Prevented Firebase startup delays from trapping the app on the loading screen indefinitely.
 - Added accessible subject-name validation for missing and duplicate names.
 - Allowed browser zoom and improved keyboard sign-in behavior.
-
-**Last updated: November 24, 2026**
 
 This file tracks the major features and improvements added to Classmark.
 
@@ -292,4 +298,4 @@ Times below are repository commit times converted to IST (Asia/Kolkata).
 - Updated GitHub Actions to current Node 24-compatible major versions after CI surfaced Node 20 deprecation warnings.
 - Published state: **v1.0.7 is the latest GitHub Release**. The Android APK attached to it remains debug-signed and is not Play Store-ready.
 - CI now renames the generated APK to `classmark.apk` for the downloadable artifact and eventual release attachment.
-- The repository has no separate lint or test suite configured.
+- The repository had no separate lint or test suite configured at that time; behavioral tests were added on December 3, 2026.

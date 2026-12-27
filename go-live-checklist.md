@@ -1,7 +1,7 @@
 # Go-Live Checklist
 
 **Created:** 2026-11-19 00:00 IST
-**Last updated:** 2026-11-19 00:00 IST
+**Last updated:** 2026-12-27 00:00 IST
 **Project:** Classmark
 **Stack:** Responsive web app and Capacitor 6 Android app, Firebase Authentication, Firestore, Vercel server functions, Gemini proxy
 
@@ -10,7 +10,7 @@
 | Severity | Total | PENDING | DONE | SKIPPED | CANCELLED |
 |---|---:|---:|---:|---:|---:|
 | CRITICAL | 6 | 6 | 0 | 0 | 0 |
-| HIGH | 8 | 8 | 0 | 0 | 0 |
+| HIGH | 8 | 7 | 1 | 0 | 0 |
 | MEDIUM | 6 | 6 | 0 | 0 | 0 |
 | LOW | 4 | 4 | 0 | 0 | 0 |
 
@@ -202,6 +202,7 @@
 - 2026-11-19 00:00 IST - Created from Android Go-Live Checklist review.
 - 2026-11-19 00:00 IST - Expanded the checklist to cover the responsive web deployment and browser release path.
 - 2026-11-19 00:00 IST - Added the privacy policy page, in-app links, and account deletion implementation; production verification remains pending.
+- 2026-12-27 00:00 IST - Corrected the summary table so H6 counts as DONE, matching its entry.
 
 ## Severity definitions
 - **CRITICAL** - Play Store will reject the app, or the app will not function at launch

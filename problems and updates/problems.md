@@ -1,5 +1,11 @@
 # Problems overcome and stability record
 
+## December 27, 2026 — Stale documentation
+
+- Several docs listed an old file layout, an out-of-date test summary, and a "no test suite" note that the December 3 test suite made wrong.
+- The go-live checklist summary table said no HIGH items were done while H6 was marked done.
+- Updated the README, wiki entry points, and checklist, and added a documentation index.
+
 ## December 25, 2026 — Reset says when the cloud was not cleared
 
 - The reset write could fail (offline, App Check, rules). The toast still said "All data cleared", so the user could not tell that the cloud copy kept the subjects.
@@ -217,5 +223,5 @@ The Android Firebase configuration is supplied through the encrypted `GOOGLE_SER
 
 ## Validation limitations
 
-- The repository has no configured lint or test suite; local JavaScript and Python syntax checks, workflow YAML, documentation links, package versions, and native icon/version generation were verified directly.
+- At the v1.0.7 candidate time the repository had no configured lint or test suite; local JavaScript and Python syntax checks, workflow YAML, documentation links, package versions, and native icon/version generation were verified directly. Behavioral tests and the Firestore rules test were added on December 3, 2026.
 - The installed production dependency graph reports seven npm audit advisories (one critical, five high, one moderate). Automated remediation would force major dependency changes, and the audit reports no fix for SheetJS `xlsx`; this was not changed in the release candidate.
