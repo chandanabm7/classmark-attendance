@@ -2747,12 +2747,15 @@ function applySettings(){
   });
   const fontLabels = { default:'Default', rounded:'Rounded', handwritten:'Handwritten', serif:'Serif', squared:'Squared' };
   document.getElementById('curFontStyle').textContent = fontLabels[settings.fontStyle || 'default'];
-  const isSkeu = settings.ui === 'skeu';
+  const isGlass = settings.ui === 'glass';
+  // Wallpapers are rendered through the glass surface. Keep stale settings
+  // from making an unsupported color mode appear selected in other styles.
+  if(!isGlass && settings.colorMode === 'wallpaper') settings.colorMode = 'preset';
   document.getElementById('colorModeBlock').style.display = settings.ui === 'normal' ? 'none' : 'block';
   document.getElementById('glassExtentBlock').style.display = settings.ui === 'glass' ? 'block' : 'none';
   document.getElementById('skeuToneBlock').style.display = 'block';
-  document.getElementById('wallpaperBlock').style.display = isSkeu ? 'none' : 'block';
-  document.querySelector('[data-mode="wallpaper"]').style.display = isSkeu ? 'none' : 'block';
+  document.getElementById('wallpaperBlock').style.display = isGlass ? 'block' : 'none';
+  document.querySelector('[data-mode="wallpaper"]').style.display = isGlass ? 'block' : 'none';
   document.querySelectorAll('.tone-chip').forEach(c=>{
     const selected = c.dataset.tone === settings.skeuTone;
     c.classList.toggle('active', selected);
@@ -2763,8 +2766,6 @@ function applySettings(){
     c.classList.toggle('active', selected);
     c.setAttribute('aria-pressed', String(selected));
   });
-  if(isSkeu && settings.colorMode === 'wallpaper'){ settings.colorMode = 'preset'; }
-
   const g = settings.glass;
   document.documentElement.style.setProperty('--glass-blur', (4 + g*0.35) + 'px');
   document.documentElement.style.setProperty('--glass-alpha', (0.04 + (g/100)*0.22).toFixed(3));
@@ -2840,7 +2841,11 @@ function updateSettingsSummaries(){
   if(curWall) curWall.textContent = settings.wallpaper ? 'Custom image' : 'None';
 }
 
-document.querySelectorAll('#styleRow .style-chip').forEach(chip=> chip.onclick = ()=>{ settings.ui = chip.dataset.ui; save(); applySettings(); });
+document.querySelectorAll('#styleRow .style-chip').forEach(chip=> chip.onclick = ()=>{
+  settings.ui = chip.dataset.ui;
+  if(settings.ui !== 'glass' && settings.colorMode === 'wallpaper') settings.colorMode = 'preset';
+  save(); applySettings();
+});
 document.querySelectorAll('#fontStyleRow .style-chip').forEach(chip=> chip.onclick = ()=>{ settings.fontStyle = chip.dataset.font; save(); applySettings(); });
 document.querySelectorAll('.mode-chip:not(.tone-chip)').forEach(chip=> chip.onclick = ()=>{ settings.colorMode = chip.dataset.mode; save(); applySettings(); });
 document.querySelectorAll('.tone-chip').forEach(chip=> chip.onclick = ()=>{ settings.skeuTone = chip.dataset.tone; save(); applySettings(); });
